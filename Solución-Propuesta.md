@@ -12,6 +12,9 @@
 
 ### Software:
 
+![DiagramaSoftware 1](https://github.com/user-attachments/assets/a619ce03-456c-445e-8866-fabf0d7d3783)
+
+
 ![image](https://github.com/user-attachments/assets/9b202af7-9140-4756-b15b-da67a731c144)
 
 
