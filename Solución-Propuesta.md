@@ -37,4 +37,9 @@
 
 ### Esquemático de Hardware
 
+![DiagramaHardware](https://github.com/user-attachments/assets/2cda5d4a-f435-4ebf-95ab-d4042c310a53)
+
+### Estándares de diseño de Ingeniería aplicados
+
+![image](https://github.com/user-attachments/assets/5ff6c382-3d11-42c6-aa94-72477215f9d7)
 
