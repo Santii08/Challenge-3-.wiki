@@ -35,4 +35,6 @@
 
 ![image](https://github.com/user-attachments/assets/9a91f29e-6691-46c7-9aca-0862cda313b6)
 
+### Esquemático de Hardware
+
 
