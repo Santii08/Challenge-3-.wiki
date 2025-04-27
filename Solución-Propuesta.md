@@ -29,7 +29,7 @@
 
 ### Diagramas de secuencias
 
-![image](https://github.com/user-attachments/assets/e3d416a1-e5ea-4392-9cd9-356aec3a6e68)
+![image](https://github.com/user-attachments/assets/66865c92-7c29-435d-81fc-9dedeadc0f5a)
 
 ### Diagramas de estado
 
