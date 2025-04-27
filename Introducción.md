@@ -14,5 +14,6 @@ Es esencial entender el problema al cual nos enfrentamos, los incendios forestal
 
 # Justificación:
 
+Tecnológico: Uso de protocolos estándar (MQTT, HTTP) y hardware abierto (ESP32) para garantizar interoperabilidad y escalabilidad.
 
 # Estructura del documento:
