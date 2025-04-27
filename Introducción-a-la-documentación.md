@@ -4,6 +4,9 @@ La presente wiki documenta a detalle el diseño, desarrollo, implementación y v
 ## Motivación
 La motivación de realizar este prototipo fue resolver la necesidad de resolver las necesidades de la alcaldía de Bogotá en materia de monitorear la presencia de incendios en los cerros orientales de la ciudad haciendo uso provechosamente de las tecnologías del internet de las cosas
 
+## Justificación
+El uso de tecnologías y protocolos orientados a IoT favorecen el cumplimientos de requerimentos del prototipo
+
  
 
  
