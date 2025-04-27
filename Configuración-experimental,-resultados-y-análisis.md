@@ -16,6 +16,7 @@
 * Temperatura > 55°C o Gas > 600 ppm.
 * Buzzer: Pitidos intermitentes (2s).
 * LED RGB: Azul.
+
 > Alerta Crítica (Incendio):
 *Temperatura > 60°C + Llama detectada o Gas > 800 ppm.
 *Buzzer: Continuo.
