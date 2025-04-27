@@ -20,3 +20,19 @@
 
 
 # Desarrollo Teórico Modular
+
+### Criterios de diseño establecidos
+
+![image](https://github.com/user-attachments/assets/a52ef16f-338f-475c-8107-95ab761a8010)
+
+![image](https://github.com/user-attachments/assets/e9b95e4b-9e0b-454a-becd-b548534daf25)
+
+### Diagramas de secuencias
+
+![image](https://github.com/user-attachments/assets/e3d416a1-e5ea-4392-9cd9-356aec3a6e68)
+
+### Diagramas de estado
+
+![image](https://github.com/user-attachments/assets/9a91f29e-6691-46c7-9aca-0862cda313b6)
+
+
