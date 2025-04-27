@@ -10,6 +10,7 @@ El proyecto consiste en un sistema IoT de detección temprana de incendios para 
 
 # Motivación:
 
+Es esencial entender el problema al cual nos enfrentamos, los incendios forestales en los cerros orientales causan daños ecológicos y económicos. La detección tardía es un limitante crítico que puede causar una tardada respuesta y consigo perdidas en Fauna y Flora de los cerros orientales de Bogotá. Por lo tanto es necesaria una solución que va en automatizar la detección con tecnología IoT de bajo costo, accesible para entidades públicas. Con el objetivo de educción de tiempos de respuesta y mitigación de riesgos.
 
 # Justificación:
 
