@@ -18,10 +18,10 @@
 * LED RGB: Azul.
 
 > Alerta Crítica (Incendio):
-*Temperatura > 60°C + Llama detectada o Gas > 800 ppm.
-*Buzzer: Continuo.
-*LED RGB: Rojo.
-*Notificación en Ubidots y servidor web.
+* Temperatura > 60°C + Llama detectada o Gas > 800 ppm.
+* Buzzer: Continuo.
+* LED RGB: Rojo.
+* Notificación en Ubidots y servidor web.
 
 
 
