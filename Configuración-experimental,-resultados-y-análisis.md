@@ -1023,7 +1023,7 @@ Si no está conectado, `reconnectMQTT()`:
 
 8.  FUNCIONAMIENTO DE LAS ALARMAS
 
-El sistema de alertas funciona así:
+El sistema de alertas funciona:
 * Incendio:
   * Temperatura sube más de +5°C sostenido por 5 segundos.
   * Gas sube más de +100 unidades sostenido por 5 segundos.
@@ -1383,10 +1383,116 @@ Servidor Web → Usuario controla actuadores → Actualiza sharedData
 
 `    main()`
 
+Explicación de la Configuración Mosquitto MQTT para Gateway a Ubidots
+
+1. ARCHIVO `mosquitto.conf`
+
+Archivo ubicado en `/etc/mosquitto/mosquitto.conf`.
+
+Contenido: `listener 1883 allow_anonymous true`
 
 
+Significado:
+* `listener 1883`: El servidor Mosquitto escuchará conexiones en el puerto 1883 (el puerto estándar de MQTT sin cifrado).
+* `allow_anonymous true`: Permite conexiones sin autenticación (sin usuario ni contraseña) en el broker local. Útil para redes privadas de prueba o desarrollo.
+
+---
+
+2. ARCHIVO `ubidots_bridge.conf`
+
+Archivo ubicado en `/etc/mosquitto/conf.d/ubidots_bridge.conf`.
+
+* `topic /fire/data out 0`: Publica (modo `out`) automáticamente los mensajes locales del tópico `/fire/data` hacia el broker remoto (Ubidots). El `0` indica QoS nivel 0 (entrega sin confirmación).
+* `remote_username YOUR_UBIDOTS_TOKEN`: Usa tu token de Ubidots como nombre de usuario para autenticarse en el broker remoto de Ubidots.
+* `remote_password ""`: No se necesita contraseña adicional para Ubidots, solo el token como `username`.
+* `clientid raspberry_gateway`: Identifica a este cliente de Mosquitto como `raspberry_gateway`.
+* `start_type automatic`: Hace que el puente (bridge) inicie automáticamente cuando Mosquitto arranca.
+* `cleansession true`: No guarda el estado previo entre sesiones (no almacena mensajes pendientes si se desconecta).
+* `try_private false`: Evita intentar una conexión "privada" de bridge, forzando siempre una conexión pública tipo cliente.
+
+---
+
+3. ¿QUÉ HACE ESTA CONFIGURACIÓN?
+
+Esta configuración logra que:
+* El broker Mosquitto local acepte conexiones de dispositivos (como el ESP32) en la red local.
+* Cuando recibe mensajes en el tópico `/fire/data`, automáticamente los envíe a Ubidots a través de un **puente MQTT** (`bridge`).
+* La Raspberry Pi funcione como **pasarela** ("gateway") entre la red local y la nube de Ubidots.
+
+Así, no se necesita que el ESP32 se conecte directamente a internet; la Raspberry Pi hace de intermediaria.
+
+---
+
+## Sqlite
+
+`CREATE TABLE IF NOT EXISTS mediciones(`
+   ` id INTEGER PRIMARY KEY AUTOINCREMENT,`
+    `timestamp INTEGER NOT NULL,`
+    `temperatura REAL NOT NULL,`
+    `gas REAL NOT NULL,`
+    `llama INTEGER NOT NULL DEFAULT 0,`
+    `estado TEXT NOT NULL`
+`);`
 
 
+---
+
+2. DESCRIPCIÓN GENERAL
+
+Este comando crea una tabla llamada `mediciones` en una base de datos SQLite.  
+La tabla almacena los datos de mediciones de sensores para un sistema de detección de incendios.
+
+La cláusula `IF NOT EXISTS` significa que:
+* Si la tabla `mediciones` ya existe, **no** se vuelve a crear ni genera error.
+* Si no existe, la crea.
+
+---
+
+3. ESTRUCTURA DE LA TABLA
+
+* `id INTEGER PRIMARY KEY AUTOINCREMENT`
+  * Columna entera que funciona como **identificador único**.
+  * Se incrementa automáticamente cada vez que se inserta un nuevo registro.
+
+* `timestamp INTEGER NOT NULL`
+  * Guarda el **momento** en que se registró la medición.
+  * Se almacena como número de segundos desde el 1 de enero de 1970 (Formato UNIX Timestamp).
+  * No puede ser `NULL`.
+
+* `temperatura REAL NOT NULL`
+  * Guarda el **valor de temperatura** medido.
+  * Tipo `REAL` (número decimal).
+  * No puede ser `NULL`.
+
+* `gas REAL NOT NULL`
+  * Guarda el **valor de gas** medido (nivel de concentración).
+  * Tipo `REAL` (número decimal).
+  * No puede ser `NULL`.
+
+* `llama INTEGER NOT NULL DEFAULT 0`
+  * Indica si se detectó una **llama**.
+  * Valor `0` si **no** hay llama, `1` si **sí** hay llama.
+  * Tipo `INTEGER` (entero).
+  * Si no se especifica un valor, el valor por defecto es `0`.
+
+* `estado TEXT NOT NULL`
+  * Guarda el **estado descriptivo** del sistema en el momento de la medición.
+  * Por ejemplo: `"Normal"`, `"Alerta media: Temp moderada"`, `"INCENDIO: Gas alto sostenido"`.
+  * Tipo `TEXT` (cadena de caracteres).
+  * No puede ser `NULL`.
+
+---
+
+4.  FINALIDAD DE LA TABLA
+
+Esta tabla permite:
+* Llevar un **historial** de las mediciones de sensores.
+* Asociar cada registro con una **fecha y hora** específica (`timestamp`).
+* Registrar si hubo **presencia de llama**.
+* Describir el **estado de riesgo** en palabras (`estado`).
+* Consultar posteriormente los datos para análisis, reportes o reenvío a plataformas como Ubidots.
+
+---
 
 
 # Resultados
