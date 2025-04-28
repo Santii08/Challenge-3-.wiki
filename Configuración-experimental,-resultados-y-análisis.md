@@ -10,7 +10,10 @@
 * Comunicación: MQTT (local) y HTTP (nube).
 * Dashboard: Ubidots (plan gratuito).
 
-Explicación del Proyecto ESP32 IoT (Detección de Incendios)
+
+## Explicación del Proyecto ESP32 IoT (Detección de Incendios)
+
+El fichero con la configuración se encuentra en los archivos de este repositorio
 
 1.  TOMA DE DATOS
 
@@ -169,8 +172,6 @@ En ambos casos, se utiliza semáforo para evitar conflictos de concurrencia.
 
 ---
 
-RESUMEN DEL FLUJO GENERAL
-
 Sensores → Lee datos → Evalúa estado → Actualiza sharedData
         → Publica en MQTT ("fire/data")
         → Actualiza página web
@@ -291,6 +292,13 @@ Esta tabla permite:
 * Consultar posteriormente los datos para análisis, reportes o reenvío a plataformas como Ubidots.
 
 ---
+
+## Configuración de alertas desde Ubidots
+Una de las ventajas de la plataforma escogida aparte de la posibilidad de otorgar control de ciertos actuadores del sistema es la notificación de eventos. Como requerimiento se tenía la notificación de incendios desde la plataforma, así pues, se configuró de tal manera para que se enviara un mensaje a un número de teléfono cuando la plataforma recibiera una alerta de incendio. A continuación se muestra una captura de la configuración de dicha alerta
+
+<img src="https://github.com/user-attachments/assets/632a1cd6-5bfe-4147-8a82-eff496e17b95" width="400" />
+
+<img src="https://github.com/user-attachments/assets/5da374fb-a525-45dd-a130-d90f0cf2f7fb" width="400" />
 
 
 # Resultados
