@@ -21,3 +21,13 @@ La transición a FreeRTOS en el ESP32 introdujo complejidades, como reinicios al
 # Trabajo Futuro
 
 Para optimizar aún más el sistema y a partir de nuestras investigaciones adicionales, como grupo nos gustaria en un futuro poder implementar paneles solares con gestión de energía inteligente para aumentar la autonomía en zonas remotas, así como migrar a LoRaWAN para comunicaciones de largo alcance con menor consumo energético. La integración de algoritmos de Machine Learning (como regresión o redes neuronales) permitiría predecir incendios con datos históricos, reduciendo falsas alarmas. Además, se podría fortalecer la seguridad mediante TLS/SSL en MQTT y autenticación OAuth2.0 en Ubidots, junto con una interfaz más intuitiva que incluya mapas georreferenciados. Por último, adoptar Kubernetes para gestionar múltiples nodos en la nube mejoraría la escalabilidad, mientras que pruebas de estrés con más sensores simultáneos validarían el rendimiento en escenarios reales. Estas mejoras potenciarían la confiabilidad, eficiencia y alcance del sistema. 
+
+# Referencias
+
+“FreeRTOS documentation - FreeRTOSâ¢”. FreeRTOSâ¢ - FreeRTOSâ¢. Accedido el 28 de abril de 2025. [En línea]. Disponible: https://www.freertos.org/Documentation/00-Overview
+
+“Ubidots Centro de Ayuda”. Ubidots Help Center. Accedido el 28 de abril de 2025. [En línea]. Disponible: https://help.ubidots.com/es/
+
+“sqlite3 â DB-API 2.0 interface for SQLite databases”. Python documentation. Accedido el 28 de abril de 2025. [En línea]. Disponible: https://docs.python.org/3/library/sqlite3.html
+
+“GitHub - knolleary/pubsubclient: A client library for the Arduino Ethernet Shield that provides support for MQTT.” GitHub. Accedido el 28 de abril de 2025. [En línea]. Disponible: https://github.com/knolleary/pubsubclient
