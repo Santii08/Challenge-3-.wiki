@@ -310,6 +310,10 @@ por el dispositivo Iot (ESP32) desde el dashboard creado en la plataforma Ubidot
 
 Gracias a las funciones proveídas por la plataforma IoT ya mencionada se logró acceder al dashboard desde cualquier otra red a través de internet con un vínculo generado por la plataforma y el envío de alertas personalizadas en caso de que se detecte un incendio. En la siguiente imagen se logra observar cómo la plataforma envía mensajes a un número de teléfono previamente configurado cuando una variable supera un valor fijado y también cuando dicha variable regresa a la normalidad.
 
+_Nota:_ Actualmente no se muestran los valores recibidos por la plataforma debido a que se alcanzó el límite impuesto por esta a la cuenta creada para este proyecto
+
+***
+
 <img src="https://github.com/user-attachments/assets/a9edfa13-2567-45cf-aad1-9956ccb1d576" width="200" />
 
 ![image](https://github.com/user-attachments/assets/639a224b-b7f3-4d96-abd9-d4ced2f39c29)
