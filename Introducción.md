@@ -17,3 +17,14 @@ Es esencial entender el problema al cual nos enfrentamos, los incendios forestal
 Tecnológico: Uso de protocolos estándar (MQTT, HTTP) y hardware abierto (ESP32) para garantizar interoperabilidad y escalabilidad.
 
 # Estructura del documento:
+
+La documentación del proyecto se ha organizado en secciones que detallan el diseño, implementación, validación y análisis de la solución, facilitando su comprensión y replicabilidad.
+
+Resumen General, Motivación, Justificación y Estructura de la Documentación
+Solución Propuesta
+Configuración Experimental, Resultados y Análisis
+Retos Presentados Durante el Desarrollo
+Autoevaluación del Protocolo de Pruebas
+Trabajo Futuro
+Conclusiones
+Anexos
