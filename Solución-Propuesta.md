@@ -1,5 +1,9 @@
 # Restricciones de diseño identificados
 
+El desarrollo del sistema de detección de incendios IoT enfrentó importantes limitaciones técnicas que condicionaron su arquitectura final. En cuanto a hardware, las capacidades limitadas del microcontrolador principal exigieron una cuidadosa optimización de recursos, implementando estrategias de gestión de memoria y priorización de tareas críticas. El subsistema de comunicaciones inalámbricas, al depender de conexiones móviles, presentó desafíos significativos de latencia y estabilidad, lo que llevó al desarrollo de mecanismos sofisticados de buffering y reconexión automática.
+
+El sistema de detección y alarmas tuvo que equilibrar sensibilidad y confiabilidad, implementando lógica de múltiples capas para reducir falsos positivos mientras mantenía tiempos de respuesta adecuados. Las limitaciones energéticas impusieron restricciones adicionales en el diseño de los protocolos de comunicación y los ciclos de muestreo. La integración con plataformas en la nube presentó sus propios desafíos, particularmente en lo referente a la sincronización de estados y la gestión de alertas remota
+
 # Arquitectura propuesta
 
 ### Diagrama de bloques:
