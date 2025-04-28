@@ -19,12 +19,11 @@ Tecnológico: Uso de protocolos estándar (MQTT, HTTP) y hardware abierto (ESP32
 # Estructura del documento:
 
 La documentación del proyecto se ha organizado en secciones que detallan el diseño, implementación, validación y análisis de la solución, facilitando su comprensión y replicabilidad.
-
-Resumen General, Motivación, Justificación y Estructura de la Documentación
-Solución Propuesta
-Configuración Experimental, Resultados y Análisis
-Retos Presentados Durante el Desarrollo
-Autoevaluación del Protocolo de Pruebas
-Trabajo Futuro
-Conclusiones
-Anexos
+1.  Resumen General, Motivación, Justificación y Estructura de la Documentación
+2. Solución Propuesta
+3. Configuración Experimental, Resultados y Análisis
+4.  Retos Presentados Durante el Desarrollo
+5. Autoevaluación del Protocolo de Pruebas
+6. Trabajo Futuro
+7. Conclusiones
+8. Anexos
