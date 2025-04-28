@@ -915,6 +915,177 @@ radius:10px;overflow:hidden;}"`
 `  }`
 `}`
 
+Explicación del Proyecto ESP32 IoT (Detección de Incendios)
+
+1.  TOMA DE DATOS
+
+La toma de datos ocurre en la función `actualizarEstado()`, que corre cada 1 segundo en la tarea `sensorTask()`.
+
+Dentro de `actualizarEstado()`:
+* Se lee la temperatura:
+  `sensors.requestTemperatures();
+   float currentTemp = sensors.getTempCByIndex(0);`
+* Se lee el gas (ADC analógico):
+  `int currentGas = analogRead(GAS_SENSOR_PIN);`
+* Se detecta la llama (LOW significa llama detectada):
+  `bool currentFlame = (digitalRead(FLAME_SENSOR_PIN) == LOW);`
+
+Luego, compara esos valores con los valores iniciales `tempInicial` y `gasInicial` para detectar alerta media, alerta alta o incendio.
+
+---
+
+2.  SEMÁFOROS (MUTEX)
+
+El semáforo `xSemaphore` protege el acceso a `sharedData`.
+
+Antes de leer o modificar `sharedData`, se usa:
+`if (xSemaphoreTake(xSemaphore, portMAX_DELAY) == pdTRUE) {
+    // Acceso seguro
+    ...
+    xSemaphoreGive(xSemaphore);
+}`
+
+Esto asegura que solo un proceso acceda a los datos a la vez.
+
+---
+
+3.  SHARED DATA
+
+`SharedData` es una estructura `struct` que almacena:
+* `tempC`: Última temperatura leída.
+* `gasValue`: Última lectura de gas.
+* `flameDetected`: Si se detectó llama.
+* `alertaMedia`, `alertaMediaAlta`, `incendio`: Estados de alerta.
+* `razonAlerta`: Descripción textual del estado.
+* `tempInicial`, `gasInicial`: Valores iniciales de referencia.
+* `lcdOn`, `buzzerGlobalOn`, `rgbOn`: Estado de actuadores.
+
+Toda la lógica del sistema se basa en `sharedData`.
+
+---
+
+4. PÁGINA LOCAL
+
+Cuando un navegador se conecta al ESP32:
+* El ESP32 procesa la petición.
+* Si detecta comandos (`/onLCD`, `/offBuzzer`, etc.), cambia el estado en `sharedData`.
+* Genera una página web HTML que muestra:
+  * Temperatura actual
+  * Nivel de gas
+  * Estado de llama
+  * Estado actual del sistema
+  * Botones para controlar LCD, buzzer y RGB
+  * Tabla con los últimos 10 registros
+
+La página se refresca automáticamente cada segundo usando:
+`<meta http-equiv='refresh' content='1'>`
+
+---
+
+5.  MQTT CALLBACKS
+
+Cuando el ESP32 recibe mensajes MQTT, ejecuta la función `callback(char* topic, byte* payload, unsigned int length)`.
+
+* Convierte `payload` a `String`.
+* Dependiendo del `topic` recibido:
+  * Si es `esp32/alarma`:
+    * `ON`: Activa buzzer.
+    * `OFF`: Apaga buzzer.
+  * Si es `esp32/led`:
+    * `ON`: Activa RGB.
+    * `OFF`: Apaga RGB.
+
+Siempre usando semáforos para proteger `sharedData`.
+
+---
+
+6.  TÓPICOS MQTT
+
+Los tópicos que usa el sistema son:
+* `esp32/alarma` → Recibir órdenes para encender/apagar el buzzer.
+* `esp32/led` → Recibir órdenes para encender/apagar el RGB.
+* `fire/data` → Publicar datos actuales de sensores en formato JSON.
+
+---
+
+7.  CONEXIÓN A MQTT
+
+Se configura el broker MQTT en:
+`mqttClient.setServer(mqtt_server, 1883);`
+
+Si no está conectado, `reconnectMQTT()`:
+* Intenta reconectar cada 5 segundos.
+* Una vez conectado:
+  * Se suscribe a `esp32/alarma`.
+  * Se suscribe a `esp32/led`.
+
+---
+
+8.  FUNCIONAMIENTO DE LAS ALARMAS
+
+El sistema de alertas funciona así:
+* Incendio:
+  * Temperatura sube más de +5°C sostenido por 5 segundos.
+  * Gas sube más de +100 unidades sostenido por 5 segundos.
+  * Llama detectada sostenida por 5 segundos.
+* Alerta alta:
+  * Temperatura o gas moderadamente elevados (menor a los de incendio).
+* Alerta media:
+  * Pequeñas subidas en temperatura o gas.
+
+Dependiendo del estado:
+* Cambia el color del LED RGB.
+* El buzzer suena de forma continua o intermitente.
+
+---
+
+9.  ENVÍO DE DATOS POR MQTT
+
+Después de leer los sensores, se forma un JSON:
+`String payload = "{\"temperatura\":";
+payload += String(currentTemp, 1);
+payload += ",\"gas\":";
+payload += String(currentGas);
+payload += ",\"llama\":";
+payload += (currentFlame ? "true" : "false");
+payload += ",\"estado\":\"";
+payload += currentRazon;
+payload += "\"}";`
+
+Se publica en el tópico:
+`mqttClient.publish("fire/data", (char*) payload.c_str());`
+
+---
+
+10.  SISTEMA DE CONTROL DE BUZZER Y RGB
+
+Formas de control:
+
+* Por página web:
+  * Accediendo a rutas como `/onBuzzer`, `/offBuzzer`, `/onRGB`, `/offRGB`.
+  * Modifica `sharedData` y actualiza actuadores.
+
+* Por mensajes MQTT:
+  * Enviar mensaje `ON` o `OFF` a:
+    * `esp32/alarma` para el buzzer.
+    * `esp32/led` para el LED RGB.
+
+En ambos casos, se utiliza semáforo para evitar conflictos de concurrencia.
+
+---
+
+*** RESUMEN DEL FLUJO GENERAL
+
+Sensores → Lee datos → Evalúa estado → Actualiza sharedData
+        → Publica en MQTT ("fire/data")
+        → Actualiza página web
+        → Cambia RGB y buzzer según estado
+
+MQTT → Recibe órdenes ("esp32/alarma", "esp32/led") → Actualiza sharedData
+
+Servidor Web → Usuario controla actuadores → Actualiza sharedData
+
+
 # Resultados
 Con la pruebas realizadas se logró demostrar el correcto funcionamiento de ecosistema completo permitiendo visualizar con precisión los valores tomados por el dispositivo Iot (ESP32) desde el dashboard creado en la plataforma Ubidots, sin dejar de lado la posibilidad de observarlos desde el servidor web embebido en caso de que se esté dentro de la red de la alcaldía.
 
