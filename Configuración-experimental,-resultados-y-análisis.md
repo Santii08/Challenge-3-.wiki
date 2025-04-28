@@ -304,11 +304,11 @@ Una de las ventajas de la plataforma escogida aparte de la posibilidad de otorga
 # Resultados
 
 Con la pruebas realizadas se logró demostrar el correcto funcionamiento de ecosistema completo permitiendo visualizar con precisión los valores tomados 
-por el dispositivo Iot (ESP32) desde el dashboard creado en la plataforma Ubidots, sin dejar de lado la posibilidad de observarlos desde el servidor web embebido en caso de que se esté dentro de la red de la alcaldía.
+por el dispositivo Iot (ESP32) desde el dashboard creado en la plataforma Ubidots, sin dejar de lado la posibilidad de observarlos desde el servidor web embebido en caso de que se esté dentro de la red de la alcaldía. [Vinculo aquí](https://stem.ubidots.com/app/dashboards/public/dashboard/WVuqwMd_PkAb1aUNaAE_eWQSY2ugG0WY9Ajp37jmj2A?navbar=true&contextbar=false)
 
 ![image](https://github.com/user-attachments/assets/48f1ac9c-db71-4ec4-9fff-b831ae743923)
 
-Gracias a las funciones proveídas por la plataforma IoT ya mencionada se logró acceder al dashboard desde cualquier otra red a través de internet con un vínculo generado por la plataforma y el envío de alertas personalizadas en caso de que se detecte un incendio. En la siguiente imagen se logra observar cómo la plataforma envía mensajes a un número de teléfono previamente configurado cuando una variable supera un valor fijado y también cuando dicha variable regresa a la normalidad
+Gracias a las funciones proveídas por la plataforma IoT ya mencionada se logró acceder al dashboard desde cualquier otra red a través de internet con un vínculo generado por la plataforma y el envío de alertas personalizadas en caso de que se detecte un incendio. En la siguiente imagen se logra observar cómo la plataforma envía mensajes a un número de teléfono previamente configurado cuando una variable supera un valor fijado y también cuando dicha variable regresa a la normalidad.
 
 <img src="https://github.com/user-attachments/assets/a9edfa13-2567-45cf-aad1-9956ccb1d576" width="200" />
 
